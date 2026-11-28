@@ -18,6 +18,8 @@ This bit should attribute any code, assets or other elements used taken from oth
 > - Inspiration [Friv](https://www.frivclassic.com/)
 > - [City Lights](https://razanelsayegh-sys.github.io/cart253/Prototype%201.1%20city%20lights/)
 > - Used the teachers example for the buildings loop [Bug Squasher](https://editor.p5js.org/pippinbarr/sketches/cU8ZR2yv5)
+> - [FrameRate](https://p5js.org/reference/p5/frameCount/)
+> -[Glow](https://editor.p5js.org/_o.line/sketches/09NFFDGea)
 
 
 ## License

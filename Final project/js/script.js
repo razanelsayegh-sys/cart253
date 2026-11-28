@@ -38,10 +38,13 @@ let avatar = {
 /**Variable for Game Over message */
 let gameOver = false;
 
+//Variable for the building movements 
 let buildingSpeed = 3.5
 
+
+/**Buildings array */
 let buildings = [
-    /**Buildings array */
+
     //Building 1
     { x: 10, y: 330, w: 140, h: 300, Wd: [{ x: 20, y: 20 }, { x: 90, y: 70 }] },
     //Building 2
@@ -54,7 +57,16 @@ let buildings = [
     { x: 920, y: 330, w: 160, h: 350, Wd: [{ x: 20, y: 40 }, { x: 70, y: 80 }] }
 ];
 
+//Variables for changements of scenery
 
+//The current scenery
+let scene = 0;
+//Timer variable to change the scenery every 10 seconds
+let sceneTime = 60 * 10;
+
+//Glow effect variables for the sun
+let x, y;
+let glowColor;
 
 
 
@@ -63,6 +75,15 @@ let buildings = [
  */
 function setup() {
     createCanvas(1000, 600);
+
+    //set frameRate to 60 farmes per second
+    //it asks the sketch to run at about 60 frames per seconds
+    frameRate(60);
+
+    //Glowing effect for the sun
+    x = 890;
+    y = 100;
+    glowColor = color(255, 255, 0);
 }
 
 /**
@@ -78,6 +99,12 @@ function draw() {
     drawMoon();
     drawStars();
 
+    //Background desert
+    drawDesert();
+
+    //Background forest
+    drawForest();
+
     //Avatar + Game Over condition to activate
 
     if (!gameOver) {//if the game isn't over make the avatar move 
@@ -90,6 +117,17 @@ function draw() {
         drawAvatar();
         drawGameOver();
     }
+
+    //Timer condition to change to the next xcenery after 10 sec
+    if (frameCount % sceneTime === 0) {
+        scene++;
+
+        //Return to the first scenery after the third one
+        if (scene > 2) {
+            scene = 0;
+        }
+    }
+
 
 }
 
@@ -211,6 +249,95 @@ function drawStars() {
     pop();
 }
 
+
+/**
+ * Drawing the desert background
+ */
+function drawDesert() {
+
+    push();
+    background('#6dd2e8');
+    pop();
+
+    //draw the sand
+    push();
+    noStroke();
+    fill('#eecc9a');
+    ellipse(550, 550, 1250, 260);
+    pop();
+
+    //Pyramid in the back
+    push();
+    stroke('#6e5c42');
+    fill('#e8b66d');
+    triangle(900, 200, 700, 500, 1050, 450);
+    triangle(900, 200, 800, 500, 1050, 450);
+    pop();
+
+    //Drawing the Pyramids front 
+    push();
+    stroke('#6e5c42');
+    fill('#e8b66d');
+    triangle(730, 200, 1000, 600, 400, 600);
+
+    //pyramid side right
+    triangle(730, 200, 1000, 500, 1000, 1600);
+    pop();
+
+    //Drawing the sun
+    push();
+    fill('glowColor');
+    noStroke();
+    ellipse(x, y, 60, 60);
+
+    //To create the glowing effect, draw semi-transparent shapes multiple times
+    for (let i = 0; i < 10; i++) {
+        let alpha = map(i, 5, 10, 15, 0); // Decrease opacity gradually
+        fill(red(glowColor), green(glowColor), blue(glowColor), alpha);
+        ellipse(x, y, 100 + i * 10, 100 + i * 10);
+    }
+
+    pop();
+
+}
+
+/**
+ * Drawing the third background the forest 
+ */
+
+function drawForest() {
+
+    //background color
+    push();
+    background('#69b1e1');
+    pop();
+
+    //drawing the dark colored trees
+    push();
+    noStroke();
+    fill('#197417');
+    triangle(850, 200, 950, 600, 750, 600);
+    triangle(550, 200, 450, 600, 650, 600);
+    pop();
+
+    //drawing the washed color trees
+    push();
+    noStroke();
+    fill('#3da63b');
+    triangle(730, 200, 850, 600, 600, 600);
+    triangle(350, 200, 250, 600, 450, 600);
+    pop();
+
+    //drawing the vibrant color trees
+    push();
+    noStroke();
+    fill('#33b831');
+    triangle(950, 200, 1050, 600, 850, 600);
+    triangle(450, 200, 350, 600, 550, 600);
+    triangle(650, 200, 550, 600, 750, 600);
+    pop();
+
+}
 
 /**
  * drawing the avatar
