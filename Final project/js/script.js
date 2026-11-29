@@ -14,10 +14,10 @@
  */
 
 let avatar = {
-    x: 30,
+    x: 110,
     y: 310,
     size: 30,
-    color: 'rgb(191, 234, 107)',
+    color: 'rgb(168, 251, 3)',
 
     //MOUVEMENT VARIABLES
     velocityY: 0,
@@ -67,6 +67,9 @@ let sceneTime = 60 * 10;
 //Glow effect variables for the sun
 let x, y;
 let glowColor;
+let glowColor2;
+
+
 
 
 
@@ -84,26 +87,51 @@ function setup() {
     x = 890;
     y = 100;
     glowColor = color(255, 255, 0);
+    glowColor2 = color(0, 0, 214);
 }
+
 
 /**
  * Calling the functions in draw
  */
 
 function draw() {
-    drawBackground();
 
-    //City buildings(in order)
-    drawSkyline();
+
+    //Timer condition to change to the next xcenery after 10 sec
+    if (frameCount % sceneTime === 0) {
+        scene++;
+
+        //Return to the first scenery after the third one
+        if (scene > 2) {
+            scene = 0;
+        }
+    }
+
+    //Draw the current scenery
+    if (scene === 0) {
+
+        //City buildings(in order)
+        drawCity();
+        drawBuildings();
+    }
+
+    else if (scene === 1) {
+
+        //Background desert
+        drawDesert();
+    }
+
+    else if (scene === 2) {
+
+        //Background forest
+        drawForest();
+    }
+
+
+    //Drawing the movement of the Buildings
     moveBuildings();
-    drawMoon();
-    drawStars();
 
-    //Background desert
-    drawDesert();
-
-    //Background forest
-    drawForest();
 
     //Avatar + Game Over condition to activate
 
@@ -118,32 +146,17 @@ function draw() {
         drawGameOver();
     }
 
-    //Timer condition to change to the next xcenery after 10 sec
-    if (frameCount % sceneTime === 0) {
-        scene++;
-
-        //Return to the first scenery after the third one
-        if (scene > 2) {
-            scene = 0;
-        }
-    }
-
 
 }
 
-
-/**
- * Drawing the background of the canvas
- */
-function drawBackground() {
-    background("darkblue");
-}
 
 /**
  * Draw the skyline of the city outside the window
  */
-function drawSkyline() {
+function drawCity() {
 
+    //Drawing the background of the canvas 
+    background("darkblue");
 
     // Draw the city buildings(tall height)
     push();
@@ -164,6 +177,178 @@ function drawSkyline() {
     rect(620, 500, 90, 100);
     pop();
 
+    //Drawing the moon light
+    push();
+    fill('#fffdfd');
+    noStroke();
+    ellipse(x, y, 60, 60);
+    //To create the glowing effect, draw semi-transparent shapes multiple times
+    for (let i = 0; i < 10; i++) {
+        let alpha = map(i, 5, 10, 15, 0); // Decrease opacity gradually
+        fill(red(glowColor2), green(glowColor2), blue(glowColor2), alpha);
+        ellipse(x, y, 100 + i * 10, 100 + i * 10);
+    }
+    pop();
+
+    // Draw the moon
+    push();
+    fill('#fffdfdbb');
+    noStroke();
+    ellipse(x, y, 60, 60);
+    pop();
+
+    //Drawing moon parts
+    push();
+    fill('#d7cece9a');
+    noStroke();
+    ellipse(x, y, 10, 10);
+    ellipse(875, 100, 20, 20);
+    ellipse(900, 90, 15, 15);
+    ellipse(900, 120, 10, 10);
+    pop();
+
+
+    // Draw the stars
+    push();
+    fill('white');
+    noStroke();
+    ellipse(100, 100, 5, 5);
+    ellipse(200, 150, 5, 5);
+    ellipse(300, 80, 5, 5);
+    ellipse(400, 130, 5, 5);
+    ellipse(550, 90, 5, 5);
+    ellipse(600, 150, 5, 5);
+    ellipse(700, 100, 5, 5);
+    pop();
+
+    //calling the buildings function
+    drawBuildings();
+
+}
+
+
+/**
+ * Drawing the desert background
+ */
+function drawDesert() {
+
+
+    //Drawing the background 
+    push();
+    background('#4badd4');
+    pop();
+
+    //draw the sand
+    push();
+    noStroke();
+    fill('#eecc9a');
+    ellipse(550, 550, 1250, 260);
+    pop();
+
+    //Pyramid in the back
+    push();
+    stroke('#6e5c42');
+    fill('#e8b66d');
+    triangle(900, 200, 700, 500, 1050, 450);
+    triangle(900, 200, 800, 500, 1050, 450);
+    pop();
+
+    //Drawing the Pyramids front 
+    push();
+    stroke('#6e5c42');
+    fill('#e8b66d');
+    triangle(730, 200, 1000, 600, 400, 600);
+
+    //pyramid side right
+    triangle(730, 200, 1000, 500, 1000, 1600);
+    pop();
+
+
+
+    //Drawing the sun
+    push();
+    fill('glowColor');
+    noStroke();
+    ellipse(x, y, 60, 60);
+
+    //To create the glowing effect, draw semi-transparent shapes multiple times
+    for (let i = 0; i < 10; i++) {
+        let alpha = map(i, 5, 10, 15, 0); // Decrease opacity gradually
+        fill(red(glowColor), green(glowColor), blue(glowColor), alpha);
+        ellipse(x, y, 100 + i * 10, 100 + i * 10);
+    }
+
+    pop();
+
+    //calling the buildings function
+    drawBuildings();
+}
+
+
+/**
+ * Drawing the third background the forest 
+ */
+
+function drawForest() {
+
+
+    //background color
+    push();
+    background('#69b1e1');
+    pop();
+
+    //Drawing the sun
+    push();
+    fill('glowColor');
+    noStroke();
+    ellipse(x, y, 60, 60);
+
+    //To create the glowing effect, draw semi-transparent shapes multiple times
+    for (let i = 0; i < 10; i++) {
+        let alpha = map(i, 5, 10, 15, 0); // Decrease opacity gradually
+        fill(red(glowColor), green(glowColor), blue(glowColor), alpha);
+        ellipse(x, y, 100 + i * 10, 100 + i * 10);
+    }
+
+    pop();
+
+    //drawing the dark colored trees
+    push();
+    noStroke();
+    fill('#197417');
+    triangle(850, 200, 950, 600, 750, 600);
+    triangle(550, 150, 450, 600, 650, 600);
+    triangle(250, 200, 150, 600, 350, 600);
+    pop();
+
+    //drawing the washed color trees
+    push();
+    noStroke();
+    fill('#3da63b');
+    triangle(730, 200, 850, 600, 600, 600);
+    triangle(350, 200, 250, 600, 450, 600);
+    triangle(50, 190, -50, 600, 150, 600);
+    pop();
+
+    //drawing the vibrant color trees
+    push();
+    noStroke();
+    fill('#33b831');
+    triangle(950, 200, 1050, 600, 850, 600);
+    triangle(450, 200, 350, 600, 550, 600);
+    triangle(650, 170, 550, 600, 750, 600);
+    triangle(150, 200, 50, 600, 250, 600);
+    pop();
+
+    //calling the buildings function
+    drawBuildings();
+
+}
+
+/**
+ * Drawing the buildings function
+ */
+function drawBuildings() {
     // Draw the city buildings(medium height) 
     //Using loop/Arrays
     push();
@@ -173,7 +358,7 @@ function drawSkyline() {
     for (let building of buildings) {
 
         //Drawing the building
-        fill('#bf9f6c');
+        fill('#cea159');
         rect(building.x, building.y, building.w, building.h);
 
         //Drawing the windows
@@ -183,9 +368,9 @@ function drawSkyline() {
         }
     }
 
-
     pop();
 }
+
 
 /**
  * Moving the buildings(loop)
@@ -219,125 +404,6 @@ function moveBuildings() {
 }
 
 
-/**
- * Drawing the moon
- */
-function drawMoon() {
-    // Draw the moon
-    push();
-    fill('#fffdfdd7');
-    noStroke();
-    ellipse(890, 100, 60, 60);
-    pop();
-}
-
-/**
- * drawing the stars
- */
-function drawStars() {
-    // Draw the stars
-    push();
-    fill('white');
-    noStroke();
-    ellipse(100, 100, 5, 5);
-    ellipse(200, 150, 5, 5);
-    ellipse(300, 80, 5, 5);
-    ellipse(400, 130, 5, 5);
-    ellipse(550, 90, 5, 5);
-    ellipse(600, 150, 5, 5);
-    ellipse(700, 100, 5, 5);
-    pop();
-}
-
-
-/**
- * Drawing the desert background
- */
-function drawDesert() {
-
-    push();
-    background('#6dd2e8');
-    pop();
-
-    //draw the sand
-    push();
-    noStroke();
-    fill('#eecc9a');
-    ellipse(550, 550, 1250, 260);
-    pop();
-
-    //Pyramid in the back
-    push();
-    stroke('#6e5c42');
-    fill('#e8b66d');
-    triangle(900, 200, 700, 500, 1050, 450);
-    triangle(900, 200, 800, 500, 1050, 450);
-    pop();
-
-    //Drawing the Pyramids front 
-    push();
-    stroke('#6e5c42');
-    fill('#e8b66d');
-    triangle(730, 200, 1000, 600, 400, 600);
-
-    //pyramid side right
-    triangle(730, 200, 1000, 500, 1000, 1600);
-    pop();
-
-    //Drawing the sun
-    push();
-    fill('glowColor');
-    noStroke();
-    ellipse(x, y, 60, 60);
-
-    //To create the glowing effect, draw semi-transparent shapes multiple times
-    for (let i = 0; i < 10; i++) {
-        let alpha = map(i, 5, 10, 15, 0); // Decrease opacity gradually
-        fill(red(glowColor), green(glowColor), blue(glowColor), alpha);
-        ellipse(x, y, 100 + i * 10, 100 + i * 10);
-    }
-
-    pop();
-
-}
-
-/**
- * Drawing the third background the forest 
- */
-
-function drawForest() {
-
-    //background color
-    push();
-    background('#69b1e1');
-    pop();
-
-    //drawing the dark colored trees
-    push();
-    noStroke();
-    fill('#197417');
-    triangle(850, 200, 950, 600, 750, 600);
-    triangle(550, 200, 450, 600, 650, 600);
-    pop();
-
-    //drawing the washed color trees
-    push();
-    noStroke();
-    fill('#3da63b');
-    triangle(730, 200, 850, 600, 600, 600);
-    triangle(350, 200, 250, 600, 450, 600);
-    pop();
-
-    //drawing the vibrant color trees
-    push();
-    noStroke();
-    fill('#33b831');
-    triangle(950, 200, 1050, 600, 850, 600);
-    triangle(450, 200, 350, 600, 550, 600);
-    triangle(650, 200, 550, 600, 750, 600);
-    pop();
-
-}
 
 /**
  * drawing the avatar
@@ -434,6 +500,7 @@ function keyPressed() {
         avatar.velocityY = avatar.jumpForce;
     }
 }
+
 
 /**
  * To stop the avatar from running without pressing the key
