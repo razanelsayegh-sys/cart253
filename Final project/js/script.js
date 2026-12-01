@@ -69,8 +69,20 @@ let x, y;
 let glowColor;
 let glowColor2;
 
+//Obstacle variables
+let obstacle = {
+    x: 1200,
+    y: 290,
+
+    // position of the second Blue obstcale
+    X: 1550,
+    Y: 220,
 
 
+    width: 25,
+    height: 30,
+    color: '#fd029d'
+};
 
 
 /**
@@ -114,6 +126,8 @@ function draw() {
         //City buildings(in order)
         drawCity();
         drawBuildings();
+
+
     }
 
     else if (scene === 1) {
@@ -129,14 +143,18 @@ function draw() {
     }
 
 
-    //Drawing the movement of the Buildings
+    //Drawing the movement of the Buildings and obstacles
     moveBuildings();
+    moveObstacles();
+
+    drawObstacle();
 
 
     //Avatar + Game Over condition to activate
 
     if (!gameOver) {//if the game isn't over make the avatar move 
         moveAvatar();
+        checkCollision();
         checkGameOver();
         drawAvatar();
 
@@ -262,7 +280,6 @@ function drawDesert() {
     //pyramid side right
     triangle(730, 200, 1000, 500, 1000, 1600);
     pop();
-
 
 
     //Drawing the sun
@@ -481,7 +498,103 @@ function moveAvatar() {
 
 }
 
+/**
+ * Drawing the obstacles
+ */
+function drawObstacle() {
 
+    //Small obstacles that mpves horizontaly
+    push();
+    noStroke();
+    fill(obstacle.color);
+
+    //Using sin to add a foalt effect to the obstacles
+    let floatOffset = sin(frameCount * 0.07) * 2;
+
+    //Cordinates of the obstacle
+    rect(obstacle.x + floatOffset, obstacle.y, obstacle.width, obstacle.height);
+
+    pop();
+
+    //thiner obstacles
+    push();
+    noStroke();
+    fill('#2b55ff');
+    //Using sin to add a foalt effect to the obstacles
+    let floatOffset2 = sin(frameCount * 0.02) * 60;
+
+    rect(obstacle.X + floatOffset2, obstacle.Y, 60, 20);
+
+    pop();
+}
+
+/**
+ * Moving the obstacle
+ */
+
+function moveObstacles() {
+
+    //Condition to make the obstacles move
+    if (avatar.run) {
+        obstacle.x -= buildingSpeed;//pink obstacle
+        obstacle.X -= buildingSpeed;//blue obstacle
+    }
+
+    //pink obstacle
+    //Moving the obstacles back to the right after it leaves the canvas
+    if (obstacle.x + obstacle.width < 0) {
+
+        //Place the obstacle at the buildings's roof height or up to 20 pixels higher
+        obstacle.y = 290 - obstacle.height - random(0, 20);
+
+        //Place the obstacle to the right of the canvas
+        obstacle.x = width + random(100, 500);
+    }
+
+    //blue obstacle
+    if (obstacle.X + 60 < 0) {
+
+        //Place the obstacle at the buildings's roof height or up to 20 pixels higher
+        obstacle.y = 290 - 20 - random(40, 60);
+
+        //Place the obstacle to the right of the canvas
+        obstacle.X = width + random(100, 500);
+    }
+
+
+}
+
+/**
+ * checking if the avatar hits the obstacles
+ */
+function checkCollision() {
+
+    //Calculate the horizontal movement of the obstacles
+    let floatOffset = sin(frameCount * 0.07) * 2;
+    let floatOffset2 = sin(frameCount * 0.02) * 60;
+
+    //Horizontal positions of both obstacles to be avle to call them in their conditions
+    let obstacleX = obstacle.x + floatOffset;//Pink obstacle
+    let obstacleX2 = obstacle.X + floatOffset2;//Blue obstacle
+
+    //Condition for each obstacle (PINK)
+    if (avatar.x + avatar.size / 2 > obstacleX &&
+        avatar.x - avatar.size / 2 < obstacleX + obstacle.width &&
+        avatar.y + avatar.size / 2 > obstacle.Y &&
+        avatar.y - avatar.size / 2 < obstacle.Y + obstacle.height) {
+
+        gameOver = true;
+    }
+
+    //Condition for each obstacle(BLUE)
+    if (avatar.x + avatar.size / 2 > obstacleX2 &&
+        avatar.x - avatar.size / 2 < obstacleX2 + 60 &&
+        avatar.y + avatar.size / 2 > obstacle.y &&
+        avatar.y - avatar.size / 2 < obstacle.y + 20) {
+
+        gameOver = false;
+    }
+}
 
 /**
  * Key function to make the avatar controled by the player
