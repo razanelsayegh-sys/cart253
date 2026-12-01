@@ -20,12 +20,12 @@ Here is a link to my <a href="Journal.md">Journal</a>.
 
 
 <!-- Final project-->
-<h3>Travale through time</h3>
+<h3>Final project</h3>
 <p> Projects of December,1st 2026</p>
 
 <!-- Prototype 1-->
 
-<h5> Jump </h5>
+<h5> Travel Through Time </h5>
 <img src="Image/Finale projet.png" > 
 
 <!-- Project link-->
