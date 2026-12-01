@@ -32,7 +32,7 @@ Here is a link to my <a href="Journal.md">Journal</a>.
 <a href="https://razanelsayegh-sys.github.io/cart253/Final project">View this project online</a>
 
 <!-- Script link-->
-<a href="https://razanelsayegh-sys.github.io/cart253/Prototype 7.1 Aquarium/js/script.js">View the script of this project</a>
+<a href="https://razanelsayegh-sys.github.io/cart253/Final project/js/script.js">View the script of this project</a>
 
 <!-- Prototype projects nb.6-->
 <h3>Games</h3>

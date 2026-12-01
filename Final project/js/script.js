@@ -65,9 +65,9 @@ let buildings = [
 ];
 
 //Variables for changements of scenery
-
 //The current scenery
 let scene = 0;
+
 //Timer variable to change the scenery every 10 seconds
 let sceneTime = 60 * 10;
 
