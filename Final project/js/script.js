@@ -76,6 +76,8 @@ let x, y;
 let glowColor;
 let glowColor2;
 
+
+
 //Obstacle variables
 let obstacle = {
     x: 1200,
@@ -90,6 +92,8 @@ let obstacle = {
     height: 30,
     color: '#fd029d'
 };
+
+
 
 
 /**
@@ -107,6 +111,7 @@ function setup() {
     y = 100;
     glowColor = color(255, 255, 0);
     glowColor2 = color(0, 0, 214);
+
 }
 
 
@@ -275,7 +280,6 @@ function drawCity() {
  */
 function drawDesert() {
 
-
     //Drawing the background 
     push();
     background('#4badd4');
@@ -308,10 +312,11 @@ function drawDesert() {
 
 
     //Drawing the sun
+    //Sun
     push();
-    fill('glowColor');
     noStroke();
-    ellipse(x, y, 60, 60);
+    fill("glowColor");
+    circle(750, 300, 110);
 
     //To create the glowing effect, draw semi-transparent shapes multiple times
     for (let i = 0; i < 10; i++) {
@@ -322,9 +327,11 @@ function drawDesert() {
 
     pop();
 
-    //calling the buildings function
+    //calling the buildings function 
     drawBuildings();
+
 }
+
 
 
 /**
@@ -544,11 +551,11 @@ function drawObstacle() {
     //thiner obstacles
     push();
     noStroke();
-    fill('#2b55ff');
+    fill('#0f48f4');
     //Using sin to add a foalt effect to the obstacles
     let floatOffset2 = sin(frameCount * 0.02) * 60;
 
-    rect(obstacle.X + floatOffset2, obstacle.Y, 60, 20);
+    rect(obstacle.X + floatOffset2, obstacle.Y, 60, 10);
 
     pop();
 }
@@ -570,7 +577,7 @@ function moveObstacles() {
     if (obstacle.x + obstacle.width < 0) {
 
         //Place the obstacle at the buildings's roof height or up to 20 pixels higher
-        obstacle.y = 290 - obstacle.height - random(0, 20);
+        obstacle.y = 290 - obstacle.height - random(0, 15);
 
         //Place the obstacle to the right of the canvas
         obstacle.x = width + random(100, 500);
@@ -580,7 +587,7 @@ function moveObstacles() {
     if (obstacle.X + 60 < 0) {
 
         //Place the obstacle at the buildings's roof height or up to 20 pixels higher
-        obstacle.Y = 290 - 20 - random(40, 60);
+        obstacle.Y = 290 - 20 - random(40, 50);
 
         //Place the obstacle to the right of the canvas
         obstacle.X = width + random(100, 500);
