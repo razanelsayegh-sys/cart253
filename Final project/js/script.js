@@ -41,6 +41,13 @@ let gameOver = false;
 //Variable for the building movements 
 let buildingSpeed = 3.5
 
+//Variable for the levels 
+let level = 1;
+
+//Timer to increase the speed every 15 seconds
+let levelTimer = 0;
+let levelTime = 60 * 15;  //framecount is 60 frames per sec, so I want every 15 sec the speed gets faster
+
 
 /**Buildings array */
 let buildings = [
@@ -162,6 +169,24 @@ function draw() {
     else {
         drawAvatar();
         drawGameOver();
+    }
+
+    //Level progression of speed
+    if (!gameOver && avatar.run) {
+
+        //count the time while the avatar is running
+        levelTimer++;
+
+        //Increase the levvel after 15 seconds
+        if (levelTimer >= levelTime) {
+            level++;
+
+            //Increase the speed
+            buildingSpeed += 0.5;
+
+            //Reset the timer for the next level
+            levelTimer = 0;
+        }
     }
 
 
@@ -555,7 +580,7 @@ function moveObstacles() {
     if (obstacle.X + 60 < 0) {
 
         //Place the obstacle at the buildings's roof height or up to 20 pixels higher
-        obstacle.y = 290 - 20 - random(40, 60);
+        obstacle.Y = 290 - 20 - random(40, 60);
 
         //Place the obstacle to the right of the canvas
         obstacle.X = width + random(100, 500);
@@ -580,8 +605,8 @@ function checkCollision() {
     //Condition for each obstacle (PINK)
     if (avatar.x + avatar.size / 2 > obstacleX &&
         avatar.x - avatar.size / 2 < obstacleX + obstacle.width &&
-        avatar.y + avatar.size / 2 > obstacle.Y &&
-        avatar.y - avatar.size / 2 < obstacle.Y + obstacle.height) {
+        avatar.y + avatar.size / 2 > obstacle.y &&
+        avatar.y - avatar.size / 2 < obstacle.y + obstacle.height) {
 
         gameOver = true;
     }
@@ -589,12 +614,13 @@ function checkCollision() {
     //Condition for each obstacle(BLUE)
     if (avatar.x + avatar.size / 2 > obstacleX2 &&
         avatar.x - avatar.size / 2 < obstacleX2 + 60 &&
-        avatar.y + avatar.size / 2 > obstacle.y &&
-        avatar.y - avatar.size / 2 < obstacle.y + 20) {
+        avatar.y + avatar.size / 2 > obstacle.Y &&
+        avatar.y - avatar.size / 2 < obstacle.Y + 20) {
 
-        gameOver = false;
+        gameOver = true;
     }
 }
+
 
 /**
  * Key function to make the avatar controled by the player
