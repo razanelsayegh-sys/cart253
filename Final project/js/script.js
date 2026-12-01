@@ -315,8 +315,8 @@ function drawDesert() {
     //Sun
     push();
     noStroke();
-    fill("glowColor");
-    circle(750, 300, 110);
+    fill('glowColor');
+    circle(x, y, 60);
 
     //To create the glowing effect, draw semi-transparent shapes multiple times
     for (let i = 0; i < 10; i++) {
