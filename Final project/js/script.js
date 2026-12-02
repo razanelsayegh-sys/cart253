@@ -109,7 +109,7 @@ function setup() {
     //Glowing effect for the sun
     x = 890;
     y = 100;
-    glowColor = color(255, 255, 0);
+    glowColor = color(255, 245, 55);
     glowColor2 = color(0, 0, 214);
 
 }
