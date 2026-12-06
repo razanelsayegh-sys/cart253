@@ -587,7 +587,7 @@ function moveObstacles() {
     if (obstacle.X + 60 < 0) {
 
         //Place the obstacle at the buildings's roof height or up to 20 pixels higher
-        obstacle.Y = 290 - 20 - random(40, 50);
+        obstacle.Y = 290 - random(15, 60);
 
         //Place the obstacle to the right of the canvas
         obstacle.X = width + random(100, 500);

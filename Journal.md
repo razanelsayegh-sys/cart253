@@ -90,3 +90,16 @@ Last week, I created conditions based on each building's x-position and height. 
 Through this process, I gained a better understanding of how arrays can store multiple objects with their own properties. I also became more comfortable with debbuging my code and understanding how diffrent functions interact with one another.
 
 For this week, I still need to add the obstacles and make the backgorund scenery change after a certain amount of time. I'm also not sure if I will keep the key released function. When testing the game, I found that having to hold down the movement key to go forward made it much more challenging to control the avatar and to make it jump correctly. I think I will bring back the  inital movement system, where the avatar would automaticaly starts moving horizontaly after a single key press, as it makes the gameplay easier to control. </p>
+
+
+<br>
+<h4> 3 dec 2026 </h4>
+
+<p> This week, I continued working on the avatar's movement, especially the jumping, landing and falling mechanics part as they weren't properly corrdinated. I also started adjusting the collision conditions to work with the moving buildings.
+
+Last week, I created conditions based on each building's x-position and height. However, these conditions were programmed to check specific coordinates, which no longer worked once I started moving the buildings using an array and a loop. To fix this, I changed the collision conditions to use a loop that checks the current position of every building as it moves. I also encountered a problem where the windows wouldn't move along with their respective buildings. I eventually added the windows' positions to each building's object in the array and adjusted the building-drawing function to use those positions. This allowed the windos to move together with the buildings. Another thing I added a keyReleased() function so that the avatar would only run while the player presses the movement key, rather than continuing to move after the key was pressed. 
+
+Through this process, I gained a better understanding of how arrays can store multiple objects with their own properties. I also became more comfortable with debbuging my code and understanding how diffrent functions interact with one another.
+
+For this week, I still need to add the obstacles and make the backgorund scenery change after a certain amount of time. I'm also not sure if I will keep the key released function. When testing the game, I found that having to hold down the movement key to go forward made it much more challenging to control the avatar and to make it jump correctly. I think I will bring back the  inital movement system, where the avatar would automaticaly starts moving horizontaly after a single key press, as it makes the gameplay easier to control. </p>
+
