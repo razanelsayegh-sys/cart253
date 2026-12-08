@@ -650,6 +650,8 @@ function checkCollision() {
 function keyPressed() {
     if (keyCode === RIGHT_ARROW) {
         avatar.run = true;
+        
+        //To make the instruction disappear when started
         gameStarted = true;
     }
 
