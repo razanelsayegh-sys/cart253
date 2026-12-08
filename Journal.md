@@ -70,6 +70,7 @@ Overall, these three prototypes helped me better understand how arrays can be us
 <img src="Image/Conditional exemple.png" >
 
 <br>
+
 <!-- *Final project Journal* -->
 <h4> 10 nov 2026 </h4>
 

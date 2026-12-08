@@ -21,12 +21,16 @@ Here is a link to my <a href="Journal.md">Journal</a>.
 
 <!-- Final project-->
 <h3>Final project</h3>
-<p> Projects of December,1st 2026</p>
+<p> Projects of December,1st to 8th 2026</p>
+
 
 <!-- Prototype 1-->
 
 <h5> Travel Through Time </h5>
 <img src="Image/Finale projet.png" > 
+
+<!-- Link to my journal-->
+Here is a link to my <a href="Final Reflective Journal"> Final Reflective Journal</a>.
 
 <!-- Project link-->
 <a href="https://razanelsayegh-sys.github.io/cart253/Final project">View this project online</a>
