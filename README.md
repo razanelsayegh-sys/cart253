@@ -30,7 +30,7 @@ Here is a link to my <a href="Journal.md">Journal</a>.
 <img src="Image/Finale projet.png" > 
 
 <!-- Link to my journal-->
-Here is a link to my <a href="Final Reflective Journal"> Final Reflective Journal</a>.
+Here is a link to my <a href="Final Reflective Journal.md"> Final Reflective Journal</a>.
 
 <!-- Project link-->
 <a href="https://razanelsayegh-sys.github.io/cart253/Final project">View this project online</a>
