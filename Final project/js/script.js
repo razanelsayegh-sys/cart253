@@ -172,7 +172,6 @@ function draw() {
 
     }
     else {
-        drawAvatar();
         drawGameOver();
     }
 
@@ -615,7 +614,9 @@ function checkCollision() {
         avatar.y + avatar.size / 2 > obstacle.y &&
         avatar.y - avatar.size / 2 < obstacle.y + obstacle.height) {
 
+        //to make the gameover message appear
         gameOver = true;
+
     }
 
     //Condition for each obstacle(BLUE)
@@ -624,7 +625,9 @@ function checkCollision() {
         avatar.y + avatar.size / 2 > obstacle.Y &&
         avatar.y - avatar.size / 2 < obstacle.Y + 20) {
 
+        //to make the game over message appear
         gameOver = true;
+
     }
 }
 
@@ -663,11 +666,13 @@ function keyReleased() {
 
 function checkGameOver() {
     if (avatar.x > width + avatar.size / 2) {
+
         gameOver = true;
     }
 
     //Checking if the avatar falls below the canvas
     else if (avatar.y - avatar.size / 2 > height) {
+
         gameOver = true;
     }
 }
