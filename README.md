@@ -38,6 +38,8 @@ Here is a link to my <a href="Final Reflective Journal"> Final Reflective Journa
 <!-- Script link-->
 <a href="https://razanelsayegh-sys.github.io/cart253/Final project/js/script.js">View the script of this project</a>
 
+
+<br>
 <!-- Prototype projects nb.6-->
 <h3>Games</h3>
 <p> Projects of November,3rd 2026</p>
