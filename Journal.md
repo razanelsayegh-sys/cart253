@@ -90,6 +90,7 @@ Last week, I created conditions based on each building's x-position and height. 
 Through this process, I gained a better understanding of how arrays can store multiple objects with their own properties. I also became more comfortable with debbuging my code and understanding how diffrent functions interact with one another.
 
 For this week, I still need to add the obstacles and make the backgorund scenery change after a certain amount of time. I'm also not sure if I will keep the key released function. When testing the game, I found that having to hold down the movement key to go forward made it much more challenging to control the avatar and to make it jump correctly. I think I will bring back the  inital movement system, where the avatar would automaticaly starts moving horizontaly after a single key press, as it makes the gameplay easier to control. </p>
+<img src="Image/Final projet.png" >
 
 
 <br>
@@ -108,4 +109,6 @@ Another featire I worked on was oncreasing the difficulty over time. I wanted th
 Finally, I decided to keep the key Releassed function. After playing the game a lot not having the automatic horizontal move of the avatar was easier to control and play. 
 
 Overall, this period helped me bring several parts of my original idea together, such as the diffrent enviroments, collision detection and the increasing speed. I learned a lot of new things during this project like using the sin() function  and making the glow effect with the sun and moon.</p>
+<img src="Image/Final project  pyramids.png" >
+<img src="Image/glow code.png" >
 
