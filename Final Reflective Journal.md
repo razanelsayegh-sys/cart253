@@ -19,7 +19,7 @@ Last week, I created conditions based on each building's x-position and height. 
 Through this process, I gained a better understanding of how arrays can store multiple objects with their own properties. I also became more comfortable with debbuging my code and understanding how diffrent functions interact with one another.
 
 For this week, I still need to add the obstacles and make the backgorund scenery change after a certain amount of time. I'm also not sure if I will keep the key released function. When testing the game, I found that having to hold down the movement key to go forward made it much more challenging to control the avatar and to make it jump correctly. I think I will bring back the  inital movement system, where the avatar would automaticaly starts moving horizontaly after a single key press, as it makes the gameplay easier to control. </p>
-<img src="Image/Final projet.png" >
+<img src="Image/Finale projet.png" >
 
 
 <br>
