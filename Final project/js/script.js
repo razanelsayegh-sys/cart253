@@ -76,6 +76,9 @@ let x, y;
 let glowColor;
 let glowColor2;
 
+//Variable to make the instruction appear when needed
+let gameStarted = false;
+
 
 
 //Obstacle variables
@@ -161,10 +164,15 @@ function draw() {
 
     drawObstacle();
 
-
     //Avatar + Game Over condition to activate
 
     if (!gameOver) {//if the game isn't over make the avatar move 
+
+        //show instructions before the game starts
+        if (!gameStarted) {
+            drawInstructions();
+        }
+
         moveAvatar();
         checkCollision();
         checkGameOver();
@@ -177,6 +185,7 @@ function draw() {
 
     //Level progression of speed
     if (!gameOver && avatar.run) {
+
 
         //count the time while the avatar is running
         levelTimer++;
@@ -641,6 +650,7 @@ function checkCollision() {
 function keyPressed() {
     if (keyCode === RIGHT_ARROW) {
         avatar.run = true;
+        gameStarted = true;
     }
 
     else if (keyCode === UP_ARROW && !avatar.jump) {
@@ -686,15 +696,44 @@ function drawGameOver() {
 
     //Transparent background
     noStroke();
-    fill(0, 0, 0, 150);
+    fill(0, 0, 0, 170);
     rect(0, 0, width, height);
 
     //the text variables
-    fill('white');
+    fill("#80ff00");
     textAlign(CENTER, CENTER);
     textStyle(BOLD);
     textSize(80);
     text("Game Over", width / 2, height / 2);
 
+    pop();
+}
+
+
+/**Instruction message to know how to play the game */
+
+function drawInstructions() {
+    push();
+
+    //Transparent background
+    noStroke();
+    fill(0, 0, 0, 190);
+    rect(0, 0, width, height);
+
+    fill("#80ff00");
+    textAlign(CENTER, CENTER);
+    textStyle(BOLD);
+    textSize(80);
+
+    text("TO PLAY", width / 2, 200);
+
+    textSize(16);
+    text("RIGHT ARROW: Move forward", width / 2, 290);
+    text("UP ARROW: Jump", width / 2, 320);
+
+    textSize(40);
+    text("To Start!", width / 2, 400);
+    textSize(16);
+    text("Press RIGHT ARROW", width / 2, 450);
     pop();
 }
